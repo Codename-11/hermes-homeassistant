@@ -1,0 +1,45 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "hermes-ha-provider"
+version = "0.1.0"
+description = "Authenticated Hermes Agent provider companion for Home Assistant"
+requires-python = ">=3.11"
+dependencies = ["aiohttp>=3.10,<4"]
+
+[project.optional-dependencies]
+test = [
+  "mypy>=1.11",
+  "pytest>=8.3",
+  "pytest-asyncio>=0.24",
+  "ruff>=0.9",
+  "voluptuous>=0.15",
+]
+
+[project.scripts]
+hermes-ha-provider = "hermes_ha_provider.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["provider/hermes_ha_provider"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests/provider"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "ASYNC", "S"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["ASYNC240", "S101", "S104", "S105", "S106"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+packages = ["hermes_ha_provider"]
+mypy_path = "provider"
